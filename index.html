@@ -3,20 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saswat Puhan | Portfolio</title>
+  <title>Saswat | Data Science Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    html { scroll-behavior: smooth; }
+    :root { color-scheme: dark; --accent: #fb923c; --accent2: #a78bfa; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: 'Inter', sans-serif; background: #070b14; overflow-x: hidden; }
+    h1,h2,h3 { font-family: 'Space Grotesk', sans-serif; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(ellipse at 12% 8%, rgba(124,58,237,.19), transparent 34%), radial-gradient(ellipse at 88% 24%, rgba(249,115,22,.12), transparent 32%), radial-gradient(ellipse at 52% 92%, rgba(8,145,178,.10), transparent 35%), #070b14; }
+    body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .14; background-image: radial-gradient(rgba(255,255,255,.45) .7px, transparent .7px); background-size: 26px 26px; mask-image: linear-gradient(to bottom, black, transparent 88%); }
+    header { background: rgba(7,11,20,.78) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    nav { min-height: 68px; }
+    nav a { position: relative; transition: color .25s ease; }
+    nav a::after { content: ''; position: absolute; left: 0; bottom: -7px; height: 2px; width: 0; background: var(--accent); transition: width .25s ease; }
+    nav a:hover::after { width: 100%; }
+    section { position: relative; isolation: isolate; }
+    section:not(#home)::before { content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: rgba(124,58,237,.07); filter: blur(75px); left: -120px; top: 18%; z-index: -1; pointer-events: none; }
+    #home { background: linear-gradient(120deg, rgba(17,24,39,.84), rgba(15,23,42,.5), rgba(88,28,135,.18)) !important; }
+    #home h2 { letter-spacing: -.045em; line-height: 1.1; }
+    #home h3 { line-height: 1.4; }
+    .hero-orb { animation: float 6s ease-in-out infinite; }
+    .glow-text { text-shadow: 0 0 28px rgba(251,146,60,.28); }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #fb923c; outline-offset: 4px; }
+    .skill-card { background: linear-gradient(145deg, rgba(31,41,55,.9), rgba(15,23,42,.8)); border: 1px solid rgba(255,255,255,.07); box-shadow: 0 12px 35px rgba(0,0,0,.16); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .skill-card:hover { transform: translateY(-8px); border-color: rgba(251,146,60,.5); box-shadow: 0 15px 35px rgba(249,115,22,.12); }
+    .project-card, .education-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .project-card:hover, .education-card:hover { transform: translateY(-7px); }
+    .section-kicker { display: inline-flex; align-items: center; gap: .55rem; text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; color: #fdba74; margin-bottom: .8rem; }
+    .section-kicker::before { content: ''; display: inline-block; height: 2px; width: 26px; background: linear-gradient(90deg,#fb923c,#c084fc); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .primary-btn { background: linear-gradient(110deg,#fb923c,#f97316); box-shadow: 0 8px 25px rgba(249,115,22,.22); transition: transform .25s ease, box-shadow .25s ease; }
+    .primary-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(249,115,22,.35); }
+    .contact-panel { background: linear-gradient(135deg,rgba(124,58,237,.15),rgba(249,115,22,.08),rgba(15,23,42,.8)); border: 1px solid rgba(255,255,255,.1); }
+    /* 3D portfolio effects */
+    .three-d-scene { perspective: 1100px; transform-style: preserve-3d; }
+    .skill-card, .project-card, .education-card {
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .skill-card:hover { transform: rotateX(5deg) rotateY(-5deg) translateY(-10px) scale(1.025); }
+    .project-card:hover, .education-card:hover { transform: rotateX(3deg) rotateY(-3deg) translateY(-9px) scale(1.015); }
+    .skill-card > *, .project-card > *, .education-card > * { transform: translateZ(18px); }
+    #home .hero-orb { transform-style: preserve-3d; filter: drop-shadow(0 25px 45px rgba(124,58,237,.28)); }
+    .three-d-title { text-shadow: 0 1px 0 #9a3412, 0 2px 0 #7c2d12, 0 3px 0 #431407, 0 12px 28px rgba(249,115,22,.28); }
+    .floating-cube { position:absolute; width:54px; height:54px; border:1px solid rgba(251,146,60,.42); background:linear-gradient(135deg,rgba(251,146,60,.16),rgba(139,92,246,.12)); border-radius:14px; backdrop-filter:blur(8px); box-shadow:0 18px 40px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.15); animation: cubeFloat 7s ease-in-out infinite; pointer-events:none; }
+    .floating-cube.one { top:18%; right:8%; transform:rotate(18deg); }
+    .floating-cube.two { bottom:16%; left:7%; width:36px; height:36px; animation-delay:-3s; border-color:rgba(167,139,250,.45); }
+    @keyframes cubeFloat { 0%,100% { translate:0 0; rotate:0deg; } 50% { translate:0 -18px; rotate:12deg; } }
+    @media (max-width: 767px) { .skill-card:hover, .project-card:hover, .education-card:hover { transform: translateY(-5px) scale(1.01); } .floating-cube { opacity:.55; } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
   </style>
 </head>
-<body class="bg-gray-950 text-gray-100">
+<body class="text-gray-100">
 
 <!-- NAVBAR -->
-<header class="fixed w-full bg-gray-900 shadow z-50">
+<header class="fixed top-0 left-0 w-full z-50">
   <nav class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
-    <h1 class="font-bold text-xl text-orange-500">Saswat Puhan</h1>
+    <a href="#home" class="font-bold text-xl text-orange-400 glow-text">
+      Saswat Puhan
+    </a>
+
     <ul class="hidden md:flex space-x-6 text-sm">
       <li><a href="#home" class="hover:text-orange-400">Home</a></li>
       <li><a href="#about" class="hover:text-orange-400">About</a></li>
@@ -28,129 +82,230 @@
   </nav>
 </header>
 
+
 <!-- HERO -->
-<section id="home" class="pt-28 pb-20 bg-gradient-to-r from-gray-900 to-gray-800">
+<section id="home" class="pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden three-d-scene">
+  <div class="floating-cube one"></div><div class="floating-cube two"></div>
   <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
     <div>
-      <h2 class="text-4xl font-bold mb-3">Hi, I'm <span class="text-orange-500">Saswat</span></h2>
-      <h3 class="text-2xl font-semibold mb-4">Cloud Computing Fresher & AWS And DevOps Learner</h3>
+      <h2 class="text-4xl font-bold mb-3 three-d-title">Hi, I'm <span class="text-orange-500">Saswat</span></h2>
+      <h3 class="text-2xl font-semibold mb-4">Aspiring Data Scientist | Machine Learning & Data Analytics Enthusiast</h3>
       <p class="text-gray-300 mb-6">
-        Passionate about cloud technology, focusing on building scalable, secure, and efficient cloud-based solutions. I enjoy working with modern cloud platforms to develop reliable and cost-effective systems.
+        Passionate about Data Science, Machine Learning, and Data Analytics, focusing on transforming raw data into meaningful insights. I enjoy working with Python, SQL, Pandas, and NumPy to analyze data, identify patterns, and develop data-driven solutions to real-world problems.
       </p>
-      <a href="#projects" class="inline-block bg-orange-500 text-black px-6 py-2 rounded-full font-semibold hover:bg-orange-400">View Projects</a>
+      <a href="#projects" class="primary-btn inline-block text-gray-950 px-6 py-3 rounded-full font-bold">View Projects</a>
     </div>
     <div class="flex justify-center">
-      <img src="https://avatars.githubusercontent.com/u/000000000?v=4" alt="profile" class="w-64 h-64 rounded-full border-4 border-orange-500 object-cover">
+      <div class="hero-orb relative w-64 h-64 md:w-80 md:h-80 rounded-full flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-orange-500 via-purple-500 to-cyan-400 blur-xl opacity-30"></div>
+        <div class="absolute inset-2 rounded-full border border-orange-400/70"></div>
+        <div class="absolute inset-5 rounded-full border border-purple-400/40"></div>
+        <div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-slate-950 via-indigo-950 to-gray-900 border border-cyan-300/30 shadow-2xl overflow-hidden flex items-center justify-center">
+          <!-- Data Science poster inside the circular logo -->
+          <div class="absolute inset-0 opacity-70" style="background: radial-gradient(circle at 20% 20%, rgba(34,211,238,.24), transparent 35%), radial-gradient(circle at 80% 80%, rgba(168,85,247,.28), transparent 38%);"></div>
+          <div class="relative z-10 w-[82%] rounded-2xl border border-cyan-300/40 bg-slate-950/75 px-4 py-5 text-center shadow-[0_0_30px_rgba(34,211,238,.15)] -rotate-3">
+            <div class="mb-2 flex items-center justify-center gap-2 text-cyan-300">
+              <span class="text-lg">✦</span><span class="text-[9px] uppercase tracking-[.28em]">Explore • Analyze • Predict</span><span class="text-lg">✦</span>
+            </div>
+            <div class="text-2xl md:text-3xl font-extrabold uppercase leading-none tracking-wide bg-gradient-to-r from-cyan-300 via-white to-orange-400 bg-clip-text text-transparent">Data</div>
+            <div class="text-2xl md:text-3xl font-extrabold uppercase leading-none tracking-wide text-orange-400">Science</div>
+            <div class="my-3 flex items-end justify-center gap-1.5 h-10">
+              <span class="w-3 rounded-t bg-cyan-400 h-4"></span><span class="w-3 rounded-t bg-purple-400 h-7"></span><span class="w-3 rounded-t bg-orange-400 h-5"></span><span class="w-3 rounded-t bg-cyan-300 h-9"></span><span class="w-3 rounded-t bg-purple-300 h-6"></span><span class="w-3 rounded-t bg-orange-300 h-8"></span>
+            </div>
+            <div class="flex justify-center gap-2 text-[9px] font-semibold text-gray-300"><span class="rounded-full border border-cyan-300/30 px-2 py-1">PYTHON</span><span class="rounded-full border border-purple-300/30 px-2 py-1">AI / ML</span></div>
+          </div>
+          <span class="absolute top-5 right-7 text-cyan-200 text-xl">✧</span>
+          <span class="absolute bottom-6 left-6 text-orange-300 text-lg">✦</span>
+        </div>
+        <span class="absolute top-8 right-5 w-4 h-4 rounded-full bg-cyan-300 shadow-[0_0_20px_rgba(103,232,249,.9)]"></span>
+        <span class="absolute bottom-10 left-2 w-3 h-3 rounded-full bg-orange-400 shadow-[0_0_18px_rgba(251,146,60,.9)]"></span>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="py-20">
+<section id="about" class="py-24">
   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-3xl font-bold text-orange-500 mb-6">About Me</h2>
+    <span class="section-kicker">A little introduction</span><h2 class="text-3xl md:text-4xl font-bold text-orange-400 mb-6 glow-text">About Me</h2>
     <p class="text-gray-300 leading-relaxed">
-      I am Saswat Puhan, an MCA student and cloud computing enthusiast And Aws & DevOps learner. I have hands-on experience with cloud technologies and am currently learning AWS services, along with core concepts like networking, virtualization, and deployment. I enjoy building scalable cloud-based solutions and solving real-world problems using modern cloud tools.
+      I am Saswat, an MCA graduate and aspiring Data Scientist with a strong interest in Data Science, Machine Learning, and Data Analytics. I am developing my skills in Python, SQL, Pandas, NumPy, and data visualization to analyze data, identify meaningful patterns, and generate valuable insights. I enjoy working on data-driven projects and using analytical techniques to solve real-world problems.
     </p>
   </div>
 </section>
 
+
 <!-- SKILLS -->
-<section id="skills" class="py-20 bg-gray-900">
+<section id="skills" class="py-24 bg-gray-900/40 text-white border-y border-white/5">
   <div class="max-w-6xl mx-auto px-6">
-    <h2 class="text-3xl font-bold text-orange-500 mb-10">Skills</h2>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-      <div class="bg-gray-800 p-4 rounded">SQL</div>
-      <div class="bg-gray-800 p-4 rounded">MongoDB</div>
-      <div class="bg-gray-800 p-4 rounded">AWS</div>
-      <div class="bg-gray-800 p-4 rounded">CI/CD Basics</div>
-      <div class="bg-gray-800 p-4 rounded">Docker</div>
-      <div class="bg-gray-800 p-4 rounded">Java</div>
-      <div class="bg-gray-800 p-4 rounded">React</div>
-      <div class="bg-gray-800 p-4 rounded">C</div>
-      <div class="bg-gray-800 p-4 rounded">Kotlin</div>
-      <div class="bg-gray-800 p-4 rounded">HTML & CSS</div>
-      <div class="bg-gray-800 p-4 rounded">.net</div>
-      <div class="bg-gray-800 p-4 rounded">Excel</div>
+
+    <!-- Heading -->
+    <span class="section-kicker">My toolkit</span>
+    <h2 class="text-3xl md:text-4xl font-bold text-orange-400 mb-3 glow-text">Skills</h2>
+
+    <p class="text-gray-300 mb-10">
+      Tools and technologies I use to build data-driven solutions.
+    </p>
+
+    <!-- Skills Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 three-d-scene">
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">🐍</div>
+        <h3 class="font-semibold text-lg">Python</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">🗄️</div>
+        <h3 class="font-semibold text-lg">SQL</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">🔢</div>
+        <h3 class="font-semibold text-lg">NumPy</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">🐼</div>
+        <h3 class="font-semibold text-lg">Pandas</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">📊</div>
+        <h3 class="font-semibold text-lg">Matplotlib</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">📈</div>
+        <h3 class="font-semibold text-lg">Seaborn</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">📓</div>
+        <h3 class="font-semibold text-lg">Jupyter Notebook</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">📗</div>
+        <h3 class="font-semibold text-lg">Excel</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">📊</div>
+        <h3 class="font-semibold text-lg">Power BI</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">🤖</div>
+        <h3 class="font-semibold text-lg">Machine Learning</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">🔀</div>
+        <h3 class="font-semibold text-lg">Git & GitHub</h3>
+      </div>
+
+      <div class="skill-card p-8 rounded-2xl text-center reveal">
+        <div class="text-4xl mb-4">📉</div>
+        <h3 class="font-semibold text-lg">Statistics</h3>
+      </div>
+
     </div>
   </div>
 </section>
+
+
 
 <!-- PROJECTS -->
 <section id="projects" class="py-24 relative overflow-hidden">
-  <!-- anime glow bg -->
+
+  <!-- Background Glow -->
   <div class="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-gray-900 to-black"></div>
+
   <div class="relative max-w-6xl mx-auto px-6">
-    <h2 class="text-4xl font-extrabold text-orange-400 mb-12 tracking-wide">
-      🚀 Projects
-    </h2>
 
-    <div class="grid md:grid-cols-2 gap-10">
+    <span class="section-kicker">Things I build</span>
+    <h2 class="text-3xl md:text-4xl font-extrabold text-orange-400 mb-12 tracking-wide glow-text">🚀 Data Science Projects</h2>
 
-      <!-- 1 -->
-      <div class="bg-gray-900/80 backdrop-blur border border-orange-500/40 rounded-2xl p-6 hover:scale-105 transition duration-300 shadow-[0_0_25px_rgba(249,115,22,0.4)]">
-        <h3 class="text-xl font-bold text-orange-400 mb-2">💬 Real-Time Chat Application</h3>
-        <p class="text-gray-300 text-sm mb-3">A production-style messaging platform with real-time communication and user presence.</p>
-        <span class="text-xs text-orange-300">Tech: React • Node.js & Express • MongoDb • AWS Services - EC2 | S3 | CLOUDWATCH</span>
-      </div>
+    <div class="grid md:grid-cols-2 gap-10 three-d-scene">
 
-      <!-- 2 -->
-      <div class="bg-gray-900/80 backdrop-blur border border-purple-500/40 rounded-2xl p-6 hover:scale-105 transition duration-300 shadow-[0_0_25px_rgba(168,85,247,0.4)]">
-        <h3 class="text-xl font-bold text-purple-400 mb-2">☕ Coffee Shop Management System</h3>
-        <p class="text-gray-300 text-sm mb-3">Digital ordering system with admin dashboard for managing menu and orders.</p>
-        <span class="text-xs text-purple-300">Tech: React • Express • MySql • AWS Services - IAM</span>
-      </div>
+      <!-- PROJECT 1 -->
+      <div class="project-card reveal bg-gray-900/70 backdrop-blur-xl border border-orange-500/30 rounded-2xl p-7 shadow-[0_0_25px_rgba(249,115,22,0.12)]">
 
-      <!-- 3 -->
-      <div class="bg-gray-900/80 backdrop-blur border border-red-500/40 rounded-2xl p-6 hover:scale-105 transition duration-300 shadow-[0_0_25px_rgba(239,68,68,0.4)]">
-        <h3 class="text-xl font-bold text-red-400 mb-2">🧠 Online Quiz Platform</h3>
-        <p class="text-gray-300 text-sm mb-3">A web-based quiz application that allows users to take timed quizzes, view scores, and track performance.</p>
-        <span class="text-xs text-red-300">Tech: HTML, CSS • JavaScript • MongoDB • AWS Services - RDS | CLOUDWATCH</span>
-      </div>
+        <h3 class="text-xl font-bold text-orange-400 mb-3">
+          🚢 Titanic Survival Prediction
+        </h3>
 
-      <!-- 4 -->
-      <div class="bg-gray-900/80 backdrop-blur border border-green-500/40 rounded-2xl p-6 hover:scale-105 transition duration-300 shadow-[0_0_25px_rgba(34,197,94,0.4)]">
-        <h3 class="text-xl font-bold text-green-400 mb-2">🎬 Movie Ticket Booking Platform</h3>
-        <p class="text-gray-300 text-sm mb-3">A web-based platform for booking movie tickets with seat selection and payment integration.</p>
-        <span class="text-xs text-green-300">Tech: JavaScript • Node.Js • MySql • AWS Services - RDS</span>
-      </div>
-
-      <!-- 5 -->
-      <div class="md:col-span-2 bg-gray-900/80 backdrop-blur border border-cyan-500/40 rounded-2xl p-8 hover:scale-105 transition duration-300 shadow-[0_0_30px_rgba(34,211,238,0.45)]">
-        <h3 class="text-2xl font-bold text-cyan-400 mb-3">🍽️ Online Food Delivery System</h3>
-        <p class="text-gray-300 text-sm mb-3">A web-based platform for ordering food from local restaurants with real-time tracking and payment integration.</p>
-        <span class="text-xs text-cyan-300">Tech: Java • Java Swing • JDBC • MySQL</span>
-      </div>
-
-      <!-- 6 -->
-      <div class="md:col-span-2 bg-gray-900/80 backdrop-blur border border-yellow-500/40 rounded-2xl p-8 hover:scale-105 transition duration-300 shadow-[0_0_30px_rgba(250,204,21,0.45)]">
-        <h3 class="text-2xl font-bold text-yellow-400 mb-3">📦 Inventory Management System</h3>
-        <p class="text-gray-300 text-sm mb-4">A web-based system for managing inventory levels, tracking stock movements, and generating reports.</p>
-        <span class="text-xs text-cyan-300">Tech: Java • Java Swing • JDBC • MySQL</span>
-      </div>
+        <p class="text-gray-300 text-sm mb-4">
+          A machine learning project that analyzes passenger data and predicts survival outcomes using data preprocessing, exploratory analysis, and classification algorithms.
+        </p>
 
         <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">React</span>
-          <span class="px-3 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">Node.Js & Express</span>
-          <span class="px-3 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">MongoDB & MySql</span>
-          <span class="px-3 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">AWS</span>
-          <span class="px-3 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">Java & JDBC</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-orange-500/20 text-orange-300">Python</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-orange-500/20 text-orange-300">Pandas</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-orange-500/20 text-orange-300">NumPy</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-orange-500/20 text-orange-300">Scikit-learn</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-orange-500/20 text-orange-300">Matplotlib</span>
         </div>
+
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card reveal bg-gray-900/70 backdrop-blur-xl border border-purple-500/30 rounded-2xl p-7 shadow-[0_0_25px_rgba(168,85,247,0.12)]">
+
+        <h3 class="text-xl font-bold text-purple-400 mb-3">
+          📊 Exploratory Data Analysis (EDA)
+        </h3>
+
+        <p class="text-gray-300 text-sm mb-4">
+          Analyzes real-world datasets by handling missing values, removing duplicates, cleaning data, identifying patterns, and visualizing relationships between variables.
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300">Python</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300">Pandas</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300">NumPy</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300">Seaborn</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300">Matplotlib</span>
+        </div>
+
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card reveal md:col-span-2 bg-gray-900/70 backdrop-blur-xl border border-cyan-500/30 rounded-2xl p-8 shadow-[0_0_30px_rgba(34,211,238,0.12)]">
+
+        <h3 class="text-2xl font-bold text-cyan-400 mb-3">
+          📈 Sales Data Analysis Dashboard
+        </h3>
+
+        <p class="text-gray-300 text-sm mb-4">
+          Analyzes sales data to identify revenue trends, top-performing products, regional performance, and business insights using data analysis and interactive visualizations.
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300">SQL</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300">Python</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300">Pandas</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300">Excel</span>
+          <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300">Power BI</span>
+        </div>
+
       </div>
 
     </div>
   </div>
 </section>
+
 
 <!-- EDUCATION -->
 <section id="education" class="py-24">
   <div class="max-w-6xl mx-auto px-6">
-    <div class="bg-gray-900/80 backdrop-blur rounded-3xl border border-orange-500/30 p-10 shadow-[0_0_40px_rgba(249,115,22,0.35)]">
-      <h2 class="text-3xl font-bold text-orange-500 mb-10">🎓 Education</h2>
+    <div class="reveal bg-gray-900/65 backdrop-blur-xl rounded-3xl border border-orange-500/25 p-6 md:p-10 shadow-[0_0_40px_rgba(249,115,22,0.12)]">
+      <span class="section-kicker">Learning journey</span><h2 class="text-3xl md:text-4xl font-bold text-orange-400 mb-10 glow-text">🎓 Education</h2>
 
       <div class="space-y-8">
         <!-- MCA -->
-        <div class="bg-gray-950/80 rounded-2xl p-6 border border-orange-500/40 shadow-[0_0_25px_rgba(249,115,22,0.4)]">
+        <div class="education-card reveal bg-gray-950/65 rounded-2xl p-6 border border-orange-500/25 shadow-lg">
           <h3 class="text-xl font-semibold text-orange-400">Master of Computer Applications (MCA)</h3>
           <p class="text-gray-300">Centurion University of Technology and Management.</p>
           <p class="text-sm text-gray-400">📍 Bhubaneswar, Odisha</p>
@@ -158,7 +313,7 @@
         </div>
 
         <!-- BCA -->
-        <div class="bg-gray-950/80 rounded-2xl p-6 border border-purple-500/40 shadow-[0_0_25px_rgba(168,85,247,0.4)]">
+        <div class="education-card reveal bg-gray-950/65 rounded-2xl p-6 border border-purple-500/25 shadow-lg">
           <h3 class="text-xl font-semibold text-purple-400">Bachelor of Science (BSC - Chemistry)</h3>
           <p class="text-gray-300">L.B Degree College.</p>
           <p class="text-sm text-gray-400">📍 Jajpur, Odisha</p>
@@ -166,7 +321,7 @@
         </div>
 
         <!-- 12th -->
-        <div class="bg-gray-950/80 rounded-2xl p-6 border border-green-500/40 shadow-[0_0_25px_rgba(34,197,94,0.4)]">
+        <div class="education-card reveal bg-gray-950/65 rounded-2xl p-6 border border-green-500/25 shadow-lg">
           <h3 class="text-xl font-semibold text-green-400">Higher Secondary Education (Science)</h3>
           <p class="text-gray-300">Baruneswar Mohavidyalaya.</p>
           <p class="text-sm text-gray-400">📍 Jajpur, Odisha</p>
@@ -174,7 +329,7 @@
         </div>
 
         <!-- 10th -->
-        <div class="bg-gray-950/80 rounded-2xl p-6 border border-blue-500/40 shadow-[0_0_25px_rgba(59,130,246,0.4)]">
+        <div class="education-card reveal bg-gray-950/65 rounded-2xl p-6 border border-blue-500/25 shadow-lg">
           <h3 class="text-xl font-semibold text-blue-400">Secondary Education (10th)</h3>
           <p class="text-gray-300">R.G.H.S School.</p>
           <p class="text-sm text-gray-400">📍 Jajpur, Odisha</p>
@@ -187,9 +342,9 @@
 
 
 <!-- EXPERIENCE -->
-<section id="experience" class="py-20 bg-gray-900">
+<section id="experience" class="py-24 bg-gray-900/40 border-y border-white/5">
   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-3xl font-bold text-orange-500 mb-8">Experience</h2>
+    <span class="section-kicker">What I have explored</span><h2 class="text-3xl md:text-4xl font-bold text-orange-400 mb-8 glow-text">Experience</h2>
     <div class="space-y-6">
       <div>
         <h3 class="font-semibold">Training Program – Geeks For Geeks</h3>
@@ -206,9 +361,9 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="py-20">
-  <div class="max-w-4xl mx-auto px-6 text-center">
-    <h2 class="text-3xl font-bold text-orange-500 mb-6">Contact Me</h2>
+<section id="contact" class="py-24">
+  <div class="contact-panel max-w-4xl mx-auto px-6 py-12 md:px-12 rounded-3xl text-center reveal">
+    <span class="section-kicker">Let’s connect</span><h2 class="text-3xl md:text-4xl font-bold text-orange-400 mb-6 glow-text">Contact Me</h2>
     <p>Email: <a href="mailto:saswatpuhan062@gmail.com" class="text-orange-400">saswatpuhan062@gmail.com</a></p>
     <div class="flex justify-center space-x-6 mt-6">
       <a href="https://www.linkedin.com/in/saswat-puhan-a33642352" target="_blank" class="hover:text-orange-400">LinkedIn</a>
@@ -216,7 +371,25 @@
   </div>
 </section>
 
-<footer class="text-center py-4 text-sm text-gray-500">© 2026 Saswat Puhan</footer>
+<footer class="text-center py-7 text-sm text-gray-500 border-t border-white/5">© 2026 Saswat Puhan <span class="text-orange-400"></span></footer>
+
+<script>
+  // Reveal sections and cards smoothly as they enter the screen.
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('visible'));
+  }
+</script>
 
 </body>
 </html>
